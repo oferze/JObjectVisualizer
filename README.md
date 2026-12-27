@@ -7,7 +7,7 @@ While stopped in the debugger, click the magnifying glass next to a `JObject` in
 
 ## Install
 
-There are two ways. Use one of them; with both, the visualizer is listed twice.
+There are two ways. Use one of them; with both, Visual Studio shows a single entry and uses the script version.
 
 ### Script
 

@@ -14,6 +14,8 @@ internal class JObjectVisualizerExtension : Microsoft.VisualStudio.Extensibility
             displayName: "JObject Visualizer",
             description: "Debugger visualizer that shows the ToString() text of a Newtonsoft.Json.Linq.JObject.")
         {
+            Icon = "icon.png",
+            PreviewImage = "icon.png",
             License = "LICENSE.txt",
             Preview = false,
         },

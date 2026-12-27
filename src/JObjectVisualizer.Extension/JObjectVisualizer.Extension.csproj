@@ -21,6 +21,7 @@
     <EmbeddedResource Include="TextControl.xaml" LogicalName="JObjectVisualizer.Extension.TextControl.xaml" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="icon.png" CopyToOutputDirectory="PreserveNewest" IncludeInVSIX="true" />
     <!-- The license terms of these packages do not allow redistributing them, and the extension does not need them. -->
     <SuppressFromVsix Include="Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime.dll" />
     <SuppressFromVsix Include="Microsoft.VisualStudio.ProjectSystem.Query.dll" />
