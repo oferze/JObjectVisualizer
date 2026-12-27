@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="18.11.1034" />
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="18.11.1034" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="18.11.1034" />
     <!-- The SDK asks for 2.5.302, which has a known vulnerability (GHSA-qhrr-8q5h-9q3h). -->
     <PackageReference Include="MessagePack" Version="2.5.315" />
@@ -20,11 +20,32 @@
     <Page Remove="TextControl.xaml" />
     <EmbeddedResource Include="TextControl.xaml" LogicalName="JObjectVisualizer.Extension.TextControl.xaml" />
   </ItemGroup>
-  <!-- The packager keeps source file names, and the license file must have a .txt extension. -->
-  <Target Name="CopyLicense" BeforeTargets="BeforeBuild">
-    <Copy SourceFiles="..\..\LICENSE" DestinationFiles="$(IntermediateOutputPath)LICENSE.txt" SkipUnchangedFiles="true" />
+  <ItemGroup>
+    <!-- The license terms of these packages do not allow redistributing them, and the extension does not need them. -->
+    <SuppressFromVsix Include="Microsoft.VisualStudio.Imaging.Interop.14.0.DesignTime.dll" />
+    <SuppressFromVsix Include="Microsoft.VisualStudio.ProjectSystem.Query.dll" />
+    <SuppressFromVsix Include="Microsoft.VisualStudio.ProjectSystem.Query.resources.dll" />
+    <SuppressFromVsix Include="Microsoft.VisualStudio.RemoteControl.dll" />
+    <SuppressFromVsix Include="Microsoft.VisualStudio.Utilities.Internal.dll" />
+  </ItemGroup>
+  <!-- Licenses and notices that have to accompany the DLLs in the package. The packager keeps source file names,
+       so the files are first copied under the names they should have. -->
+  <Target Name="CopyLicenses" BeforeTargets="BeforeBuild" DependsOnTargets="ResolvePackageAssets">
     <ItemGroup>
-      <Content Include="$(IntermediateOutputPath)LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" IncludeInVSIX="true" />
+      <_DotNetPackage Include="@(RuntimeCopyLocalItems)" Condition="'%(NuGetPackageId)' == 'Microsoft.Extensions.DependencyInjection'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_DotNetPackageDir>$(NuGetPackageRoot)@(_DotNetPackage->'%(NuGetPackageId)')\@(_DotNetPackage->'%(NuGetPackageVersion)')\</_DotNetPackageDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_LicenseSource Include="..\..\LICENSE" TargetName="LICENSE.txt" />
+      <_LicenseSource Include="..\..\THIRD-PARTY-NOTICES.txt" TargetName="THIRD-PARTY-NOTICES.txt" />
+      <_LicenseSource Include="$(PkgMicrosoft_VisualStudio_Extensibility_Sdk)\LICENSE.txt" TargetName="LICENSE-Microsoft-VisualStudio-Extensibility.txt" />
+      <_LicenseSource Include="$(_DotNetPackageDir)THIRD-PARTY-NOTICES.TXT" TargetName="THIRD-PARTY-NOTICES-dotnet.txt" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_LicenseSource)" DestinationFiles="@(_LicenseSource->'$(IntermediateOutputPath)%(TargetName)')" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <Content Include="$(IntermediateOutputPath)%(_LicenseSource.TargetName)" Link="%(_LicenseSource.TargetName)" CopyToOutputDirectory="PreserveNewest" IncludeInVSIX="true" />
     </ItemGroup>
   </Target>
 </Project>

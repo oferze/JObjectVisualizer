@@ -26,7 +26,7 @@ To uninstall, delete the `JObjectVisualizer*.dll` files from those folders and t
 dotnet build src\JObjectVisualizer.Extension -c Release
 ```
 
-Then double-click `src\JObjectVisualizer.Extension\bin\Release\net10.0-windows8.0\JObjectVisualizer.Extension.vsix`.
+Building it needs the .NET 10 SDK or later. Then double-click `src\JObjectVisualizer.Extension\bin\Release\net10.0-windows8.0\JObjectVisualizer.Extension.vsix`.
 
 Needs Visual Studio 2026 version 18.11 or later, with no upper limit. The package is not signed, so Visual Studio
 Installer warns about it, and a silent install is refused unless unsigned extensions are allowed.
@@ -40,3 +40,8 @@ Uninstall it from **Extensions > Manage Extensions**.
 | `src/JObjectVisualizer` | Visual Studio | Window for the script version |
 | `src/JObjectVisualizer.Extension` | Visual Studio's extension host | Window for the VSIX version |
 | `test/Demo` | - | Small app for trying the visualizer |
+
+## License
+
+[MIT](LICENSE). The VSIX also contains third-party components under their own licenses; see
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
