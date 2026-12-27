@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JObjectVisualizer.DebuggeeSide/JObjectVisualizer.DebuggeeSide.csproj" />
+    <Project Path="src/JObjectVisualizer/JObjectVisualizer.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Demo/Demo.csproj" />
+  </Folder>
+</Solution>

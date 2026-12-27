@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Override with -p:VsInstallDir=... for another VS edition. -->
+    <VsInstallDir Condition="'$(VsInstallDir)' == ''">C:\Program Files\Microsoft Visual Studio\18\Professional</VsInstallDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- With symbols present, VS treats the visualizer as user code and shows a Just My Code warning when it is used. -->
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>
