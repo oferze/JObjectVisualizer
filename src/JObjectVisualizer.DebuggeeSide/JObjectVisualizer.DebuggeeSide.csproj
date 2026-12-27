@@ -2,6 +2,8 @@
   <PropertyGroup>
     <!-- Loads into both .NET Framework 4.6.1+ and .NET (Core) debuggees. -->
     <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- Fixed, because JObjectVisualizerProvider.cs in the extension refers to this exact version. -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Compile only: Visual Studio supplies its own version at run time, and shipping a copy breaks that. -->
