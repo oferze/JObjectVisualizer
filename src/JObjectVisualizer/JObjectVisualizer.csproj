@@ -6,9 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\JObjectVisualizer.DebuggeeSide\JObjectVisualizer.DebuggeeSide.csproj" />
-    <Reference Include="Microsoft.VisualStudio.DebuggerVisualizers">
-      <HintPath>$(VsInstallDir)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.DebuggerVisualizers.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+    <!-- Compile only: Visual Studio supplies its own version at run time, and shipping a copy breaks that. -->
+    <PackageReference Include="Microsoft.VisualStudio.DebuggerVisualizers" Version="17.6.1032901" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 </Project>
